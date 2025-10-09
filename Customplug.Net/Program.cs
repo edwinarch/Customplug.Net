@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using Customplug.Net.adb;
+using Customplug.Net.android_adb.adb;
 
 namespace Customplug.Net
 {
@@ -12,12 +12,16 @@ namespace Customplug.Net
             //用于支持utf8编码输出
             Console.InputEncoding = Encoding.UTF8;
             Console.OutputEncoding = Encoding.UTF8;
-            
+           
             [STAThread] //设置单线程单元模型
             static void ChooseApp()
             {
-                Console.WriteLine("请选择要运行的应用：");
-                Console.WriteLine("1. 运行安卓adb 终端");
+                string espacios = " ";
+                Console.WriteLine("请选择要运行的应用："+ espacios);
+                Console.WriteLine(espacios);
+                Console.WriteLine("1. 运行安卓adb 终端"+espacios);
+                Console.WriteLine("0. 退出应用"+espacios);
+                Console.WriteLine(espacios);
             }
             ChooseApp();
 
@@ -33,14 +37,21 @@ namespace Customplug.Net
                     Console.WriteLine("");
                     ChooseApp();
                 }
+                else if(Choose == "0")
+                {
+                    Console.WriteLine("正在退出应用...");               
+                    Thread.Sleep(300);
+                    Environment.Exit(0);          
+                    //break;
+                }
 
                 else
                 {
-                    Console.WriteLine("当前输入的选择无效, 重新填入指定选项");
-                    Console.WriteLine("");
-                    Thread.Sleep(900);
-                    break;
-                    
+                    Console.WriteLine("当前输入的选择无效, 重新填入指定选项");                 
+                    Thread.Sleep(925);
+                    Console.Clear();
+                    Thread.Sleep(100);
+                    ChooseApp();
                 }
             }
         }

@@ -4,49 +4,57 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using Customplug.Net.android_adb.mode.adbchecks;
+using System.Security.Cryptography.X509Certificates;
+using Customplug.Net;
 
-
-namespace Customplug.Net.adb
+namespace Customplug.Net.android_adb.adb
 {
     public class adbClass
     {
         public static void adbMain(string[] args)
         {
+            static void ChooseAdb()
+            {                       
+                string saltolinea=" ";
+                Console.Clear();
+                Thread.Sleep(400);
+                Console.WriteLine("请选择要运行的 adb 命令："+saltolinea);
+                Console.WriteLine("1. 检查已连接的设备");
+                Console.WriteLine("0. 返回上一级菜单"+saltolinea);
+                Console.WriteLine(saltolinea);
+            } 
+            ChooseAdb();
             
-            // 设置 adb 命令
-            var psi = new ProcessStartInfo
+            while(true)
             {
-                FileName = "adb",           // 直接写 "adb"，前提是 adb 已加入系统 PATH
-                Arguments = "devices",      // 要执行的命令参数
-                RedirectStandardOutput = true,  // 重定向输出，便于读取结果
-                RedirectStandardError = true,
-                UseShellExecute = false,        // 必须为 false 才能重定向
-                CreateNoWindow = true           // 不显示命令行窗口
-            };
-
-            using (var process = Process.Start(psi))
-            {
-                if (process != null)
+                string Choose = Console.ReadLine() ?? string.Empty;
+                if (Choose == "1")
                 {
-                    string output = process.StandardOutput.ReadToEnd();
-                    string error = process.StandardError.ReadToEnd();
-
-                    process.WaitForExit();
-
-                    Console.WriteLine("=== 输出结果 ===");
-                    Console.WriteLine(output);
-                        
-
-                    if (!string.IsNullOrEmpty(error))
-                    {
-                        Console.WriteLine("=== 错误信息 ===");
-                        Console.WriteLine(error);
-                        return;
-                    }
-
+                    Thread.Sleep(400);
+                    Console.Clear();
+                    Thread.Sleep(400);
+                    adbchecksClass.adbchecksMain(args);
+                    Thread.Sleep(1000);
+                    Console.WriteLine("");
+                }
+                else if (Choose == "0")
+                {
+                    Console.WriteLine("正在返回上一级菜单...");               
+                    Thread.Sleep(500);
+                    Console.Clear();
+                    Thread.Sleep(500);
+                    CustomplugClass.Main(args);
+                    //break;
+                }
+                else
+                {
+                    Console.WriteLine("当前输入的选择无效, 重新填入指定选项");
+                    Console.WriteLine("");
+                    Thread.Sleep(900);
+                    
                 }
             }
-  
         }
     }
 }
